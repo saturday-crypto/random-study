@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Studio · Páginas web para negocios</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-on">
+<div id="intro" role="dialog" aria-label="Bienvenida">
+  <div class="intro-in">
+    <div class="word" aria-label="Random Studio"><span>Random</span><span>Studio</span></div>
+    <div class="track"><i></i></div>
+    <p>Páginas web para negocios</p>
+  </div>
+  <button id="skip" type="button">Saltar</button>
+</div>
+<header class="nav">
+  <a class="logo" href="#top">Random Studio</a>
+  <nav><a href="#que-incluye">Qué incluye</a><a href="#planes">Planes</a><a href="#proceso">Proceso</a><a class="btn sm" href="#contacto">Pedir presupuesto</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Tu negocio abierto las 24 horas en internet.</h1>
+    <p>Hacemos páginas web para barberías, tiendas de ropa y comercios de Tucumán. Rápidas, simples de usar y listas para recibir pedidos por WhatsApp.</p>
+    <div class="row"><a class="btn" href="#planes">Ver planes y precios</a><a class="btn ghost" href="#contacto">Hablemos</a></div>
+  </div>
+  <div class="browser" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>tunegocio.com.ar</span></div>
+    <div class="screen">
+      <div class="m-nav"></div><div class="m-h"></div><div class="m-h s"></div><div class="m-btn"></div>
+      <div class="m-grid"><b></b><b></b><b></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="que-incluye" class="sec light">
+  <h2>Todo lo que tu negocio necesita para vender</h2>
+  <div class="cols">
+    <article><h3>Diseño a medida</h3><p>Con tu logo y tus colores. Nada de plantillas que se parecen a la de al lado.</p></article>
+    <article><h3>Se ve bien en el celular</h3><p>La mayoría de tus clientes te va a ver desde el teléfono, así que lo pensamos primero ahí.</p></article>
+    <article><h3>Reservas, pedidos y pagos</h3><p>Turnos online, catálogo con carrito y cobro con Mercado Pago, según lo que necesites.</p></article>
+    <article><h3>Panel para que lo manejes vos</h3><p>Cambiás precios, productos y ventas sin llamarnos. Un panel claro, sin tecnicismos.</p></article>
+  </div>
+</section>
+
+<section id="planes" class="sec dark">
+  <h2>Planes y precios</h2>
+  <p class="lead">Pago único en pesos. 50% para empezar y 50% al entregar.</p>
+  <div id="plans" class="plans"></div>
+</section>
+
+<section id="proceso" class="sec light">
+  <h2>Cómo trabajamos</h2>
+  <ol class="steps">
+    <li><h3>Charlamos</h3><p>Nos contás qué vendés y qué querés lograr.</p></li>
+    <li><h3>Te mostramos el diseño</h3><p>Lo ves antes de que se programe y pedís cambios.</p></li>
+    <li><h3>Lo construimos</h3><p>En 5 a 10 días hábiles según el plan.</p></li>
+    <li><h3>Lo publicamos</h3><p>Dominio, hosting y una explicación para que lo uses solo.</p></li>
+  </ol>
+</section>
+
+<section id="contacto" class="sec dark">
+  <h2>Pedí tu presupuesto</h2>
+  <p class="lead">Completá los datos y se abre WhatsApp con tu mensaje listo para enviar.</p>
+  <form id="f" class="form">
+    <label>Tu nombre<input name="nombre" required></label>
+    <label>Rubro de tu negocio<input name="rubro" placeholder="Barbería, ropa, comida…" required></label>
+    <label>Plan que te interesa<select name="plan" id="planSel"></select></label>
+    <label class="full">Contanos qué necesitás<textarea name="msg" rows="4"></textarea></label>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+  </form>
+</section>
+</main>
+
+<footer><span>© Random Studio · San Miguel de Tucumán</span><a href="admin.html">Panel de administración</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

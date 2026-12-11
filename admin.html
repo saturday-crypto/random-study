@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Random Studio</title>
+<style>
+:root{--black:#000;--side:#111;--graphite:#1b1b1b;--line:#d9d9d9;--gray:#7a7a7a;--soft:#f2f2f2;--white:#fff;font-family:'Archivo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{display:grid;grid-template-columns:230px 1fr;min-height:100vh;background:var(--soft);color:var(--black);font-size:15px}
+aside{background:var(--side);color:#ddd;padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside .logo{color:#fff;font-weight:900;font-size:19px;padding:0 10px 22px}
+aside a{padding:10px 12px;border-radius:6px;color:#bbb;text-decoration:none}
+aside a.on,aside a:hover{background:#262626;color:#fff}
+aside .out{margin-top:auto}
+main{padding:28px 3vw}
+h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card small{color:var(--gray)}.card b{display:block;font-size:1.7rem;margin-top:6px;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:16px 0}
+.card h2{font-size:1rem;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+.cat{display:grid;gap:14px}.cat div{display:grid;gap:5px}.cat span{display:flex;justify-content:space-between}
+.cat i{display:block;height:9px;background:var(--black);border-radius:5px}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+.tools input{flex:1;min-width:180px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--black);padding:9px 14px;background:var(--black);color:#fff}
+button.g{background:#fff;color:var(--black);border-color:var(--line);padding:6px 10px;font-size:13px}
+button.d{color:#b00020}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #555;outline-offset:2px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gray);font-weight:600;font-size:13px}
+td.a{display:flex;gap:6px}
+dialog{border:none;border-radius:10px;padding:24px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:5px;font-size:13px;color:#555}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+@media(max-width:860px){body{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside .out{margin:0}.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<aside><div class="logo">Random Studio</div><a class="on" href="#">Resumen</a><a href="#tabla">Productos</a><a href="#res">Ventas</a><a class="out" href="index.html">Ver página</a></aside>
+<main>
+<h1>Resumen</h1>
+<section class="cards" id="m"></section>
+<section class="two" id="res">
+  <div class="card"><h2>Resumen de ventas (últimos 12 meses)</h2><svg id="chart" viewBox="0 0 600 220" role="img" aria-label="Gráfico de ventas mensuales"></svg></div>
+  <div class="card"><h2>Ventas por categoría</h2><div class="cat" id="cat"></div></div>
+</section>
+<section class="card" id="tabla">
+  <h2>Productos</h2>
+  <div class="tools"><input id="q" type="search" placeholder="Buscar producto o categoría" aria-label="Buscar"><button id="add">Agregar producto</button></div>
+  <div class="wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Ventas</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<dialog id="dlg"><form method="dialog" id="pf"><h2 id="dt">Producto</h2>
+<label>Nombre<input name="nombre" required></label>
+<label>Categoría<select name="categoria"><option>Web</option><option>Tienda</option><option>Mensual</option></select></label>
+<label>Precio (ARS)<input name="precio" type="number" min="0" required></label>
+<label>Ventas realizadas<input name="ventas" type="number" min="0" value="0"></label>
+<label>Qué incluye (una línea por ítem)<textarea name="items" rows="4" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px"></textarea></label>
+<label style="display:flex;gap:8px;align-items:center"><input name="destacado" type="checkbox" style="width:auto">Marcar como "El más elegido"</label>
+<div class="acts"><button type="button" class="g" id="cx">Cancelar</button><button>Guardar</button></div></form></dialog>
+<script>
+const DEF=[{id:1,nombre:"Esencial",categoria:"Web",precio:120000,ventas:6,destacado:false,items:["Página de 1 sección","Botón de WhatsApp y mapa","Diseño para celular","Entrega en 5 días"]},{id:2,nombre:"Negocio",categoria:"Web",precio:250000,ventas:9,destacado:true,items:["Hasta 5 secciones","Galería y reservas de turnos","Posicionamiento en Google local","Dominio .com.ar por 1 año","Panel de administración"]},{id:3,nombre:"Tienda",categoria:"Tienda",precio:450000,ventas:4,destacado:false,items:["Catálogo con carrito","Pedidos a WhatsApp","Pago con Mercado Pago","Panel de ventas y stock"]},{id:4,nombre:"Mantenimiento",categoria:"Mensual",precio:25000,ventas:11,destacado:false,items:["Cambios de textos y fotos","Hosting incluido","Soporte por WhatsApp"]}];
+let P;try{P=JSON.parse(localStorage.getItem("rs_planes"))}catch(e){}if(!Array.isArray(P)||!P.length)P=DEF;
+const $=s=>document.querySelector(s),$$=(n)=>Number(n).toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const save=()=>{try{localStorage.setItem("rs_planes",JSON.stringify(P))}catch(e){}draw()};
+const MES=[3,4,3,6,5,7,6,9,8,11,10,14];
+function draw(){
+  const tot=P.reduce((s,p)=>s+p.precio*p.ventas,0),n=P.reduce((s,p)=>s+p.ventas,0);
+  $("#m").innerHTML=[["Ingresos totales","$"+$$(tot)],["Ventas realizadas",n],["Productos activos",P.length],["Ticket promedio","$"+$$(n?Math.round(tot/n):0)]].map(a=>`<div class="card"><small>${a[0]}</small><b>${a[1]}</b></div>`).join("");
+  const mx=Math.max(...MES),pts=MES.map((v,i)=>[30+i*(540/11),190-v/mx*160]);
+  $("#chart").innerHTML=`<g stroke="#e3e3e3">${[30,70,110,150,190].map(y=>`<line x1="30" x2="570" y1="${y}" y2="${y}"/>`).join("")}</g><polygon points="30,190 ${pts.map(p=>p.join(",")).join(" ")} 570,190" fill="#000" opacity=".08"/><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#000" stroke-width="3"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#000"/>`).join("")}<g fill="#7a7a7a" font-size="11" text-anchor="middle">${["E","F","M","A","M","J","J","A","S","O","N","D"].map((m,i)=>`<text x="${pts[i][0]}" y="210">${m}</text>`).join("")}</g>`;
+  const c={};P.forEach(p=>c[p.categoria]=(c[p.categoria]||0)+p.precio*p.ventas);const cm=Math.max(1,...Object.values(c));
+  $("#cat").innerHTML=Object.entries(c).map(([k,v])=>`<div><span><b>${esc(k)}</b><span>$${$$(v)}</span></span><i style="width:${v/cm*100}%"></i></div>`).join("");
+  const q=$("#q").value.toLowerCase();
+  $("#rows").innerHTML=P.filter(p=>(p.nombre+p.categoria).toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.nombre)}</b>${p.destacado?" ★":""}</td><td>${esc(p.categoria)}</td><td>$${$$(p.precio)}</td><td>${p.ventas}</td><td class="a"><button class="g" data-a="e" data-i="${p.id}">Editar</button><button class="g" data-a="c" data-i="${p.id}">Duplicar</button><button class="g d" data-a="x" data-i="${p.id}">Eliminar</button></td></tr>`).join("")||`<tr><td colspan="5">No hay productos que coincidan. Probá con otra búsqueda o agregá uno nuevo.</td></tr>`;
+}
+let ed=null;const dlg=$("#dlg"),pf=$("#pf");
+function abrir(p){ed=p;$("#dt").textContent=p?"Editar producto":"Agregar producto";pf.reset();if(p){pf.nombre.value=p.nombre;pf.categoria.value=p.categoria;pf.precio.value=p.precio;pf.ventas.value=p.ventas;pf.items.value=(p.items||[]).join("\n");pf.destacado.checked=!!p.destacado}dlg.showModal()}
+$("#add").onclick=()=>abrir(null);$("#cx").onclick=()=>dlg.close();$("#q").oninput=draw;
+pf.onsubmit=()=>{const o={nombre:pf.nombre.value.trim(),categoria:pf.categoria.value,precio:+pf.precio.value,ventas:+pf.ventas.value||0,destacado:pf.destacado.checked,items:pf.items.value.split("\n").map(s=>s.trim()).filter(Boolean)};
+  if(ed)Object.assign(ed,o);else P.push({id:Date.now(),...o});save()};
+$("#rows").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=P.find(x=>x.id==b.dataset.i);
+  if(b.dataset.a==="e")abrir(p);
+  if(b.dataset.a==="c"){P.push({...p,id:Date.now(),nombre:p.nombre+" (copia)",ventas:0,destacado:false});save()}
+  if(b.dataset.a==="x"&&confirm(`¿Eliminar "${p.nombre}"? Esta acción no se puede deshacer.`)){P=P.filter(x=>x!==p);save()}};
+draw();
+</script></body></html>
