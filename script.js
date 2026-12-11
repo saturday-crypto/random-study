@@ -24,13 +24,11 @@ document.getElementById("f").addEventListener("submit",e=>{
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`,"_blank");
 });
 
-// Intro de bienvenida (se muestra una vez por sesión)
+// Intro de bienvenida (se muestra en cada visita)
 (function(){
   const intro=document.getElementById("intro"),b=document.body;
+  if(!intro){b.classList.add("ready");return}
   const fin=()=>{b.classList.remove("intro-on");b.classList.add("ready");intro.classList.add("out");setTimeout(()=>intro.remove(),1000)};
-  let visto=false;try{visto=sessionStorage.getItem("rs_intro")}catch(e){}
-  if(visto||matchMedia("(prefers-reduced-motion: reduce)").matches){intro.remove();b.classList.remove("intro-on");b.classList.add("ready");return}
-  try{sessionStorage.setItem("rs_intro","1")}catch(e){}
-  const t=setTimeout(fin,2900);
+  const t=setTimeout(fin,3000);
   document.getElementById("skip").onclick=()=>{clearTimeout(t);fin()};
 })();
